@@ -21,13 +21,13 @@
        * ID utente
 
 # Funzioni
-* Registrazione account:
+* ### Registrazione account:
     > Creazione di account con **Nome del Gruppo**, **Descrizione**, ed eventuale **Immagine Profilo**.
       La password viene criptata con argon2id per salvarla in modo sicuro in un database.
-* Creazione gruppo:
+* ### Creazione gruppo:
     > Creazione di gruppo con **Username**, **Nome**, **Cognome**, **Password**, ed eventuale **Immagine Profilo**.
       Verrà generato un ID univoco casuale per l'invito di amici al gruppo
-* Invito Utente al gruppo:
+* ### Invito Utente al gruppo:
     > Invito di utenti al gruppo, tramite **Username** e selezionando un tuo gruppo, o tramite ID del gruppo.
-* Aggiunta debito:
+* ### Aggiunta debito:
     > Aggiunta di debito a gruppo o persona, inserendo la **Somma**.
