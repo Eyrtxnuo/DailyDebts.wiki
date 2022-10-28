@@ -1,4 +1,3 @@
-# Dati da memorizzare
 * ### Dati degli Account
    * **Username**: Univoco(Chiave Primaria), campo: Testo Breve. Username univoco usato per l'accesso, no caratteri speciali, _necessario_.
    * **Nome**: Campo: Testo Breve. Nome mostrato agli altri utenti, _necessario_.
