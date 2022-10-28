@@ -1,0 +1,24 @@
+Il database scelto è un **_"oracle autonomous transactional database"_**, ha 20GB di storage e il collegamento viene effettuato tramite connessione SQL e l'autenticazione è basata su **_"Mutual TLS (mTLS)"_**. 
+
+Il database è stato scelto perché è un database gestito dai server Oracle, non necessita quindi un installazione locale e non utilizza risorse del server, che è comunque nella stessa server-farm di Oracle, la latenza è quindi ridotta al minimo. Inoltre questo database richiede un alto livello di sicurezza, utilizzando file-chiave oltre alle classiche credenziali, ed è stato progettato per gestire continue transazioni e cambiamenti dei dati, esattamente quello che serve per un'applicazione dove vengono inseriti e modificati a comando dell'utente nuovi debiti per gli atri utenti.
+
+Il database viene gestito dal server, tramite il codice **PHP**, utilizzando il plugin OCI8, e un Wallet di autenticazione privato.
+
+La struttura del database come dichiarazione SQL: [DichiarazioneSQL.txt](https://github.com/Eyrtxnuo/Progetto/files/9891515/DichiarazioneSQL.txt)
+
+Esempio di connessione con il database [PHP]:
+
+`$conn = oci_connect('Username', 'Password', 'debiti_high');`
+
+Esempio di esecuzione QUERY [PHP]:
+
+`$stid = oci_parse($conn, 'SELECT * FROM "Users" WHERE Username = :usrn');` Scrivi la query, impostando i campi variabili come ":nome"
+
+`oci_bind_by_name($stid, ':usrn', $username);` Usa questo comando per ogni campo variabile per rimpiazzare quel campo con il valore voluto, grazie a questo comando il valore non sarà considerato come comando, rendendo così inefficaci gli attacchi di tipo SQL-Injection.
+
+`oci_execute($stid);` Esegue la query sul database
+
+`oci_fetch($stid);` Carica il prossimo risultato nell'elemento oci_result().
+
+`oci_result($stid, 'USERNAME');` Prende il campo dal nome, dal risultato caricato con oci_fetch()
+
