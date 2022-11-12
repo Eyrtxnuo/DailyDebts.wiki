@@ -7,8 +7,17 @@ Il database è stato scelto perché è un database gestito dai server Oracle, no
 # Struttura DATABASE
 La struttura del database come dichiarazione SQL: [DichiarazioneSQL.txt](https://github.com/Eyrtxnuo/Progetto/files/9891515/DichiarazioneSQL.txt)
 
-Diagramma E/R:
+## Diagramma E/R:
 ![Diagramma E/R](https://lucid.app/publicSegments/view/129a250e-a6af-48db-8c85-d3af41c1f856/image.jpeg)
+
+## Tabelle:
+* ### Users 
+  * USERNAME: Stringa con lunghezza massima 100 caratteri [VARCHAR2(100)], UNIVOCO, NECESSARIO, usato come username di accesso e identificazione.
+  * NAME: Stringa con lunghezza massima 100 caratteri [VARCHAR2(100)], NECESSARIO, nome conveniente alla visualizzazione del profilo
+  * SURNAME: Stringa con lunghezza massima 100 caratteri [VARCHAR2(100)], NECESSARIO, cognome conveniente alla visualizzazione del profilo
+  * PSSW_HASH: Stringa con lunghezza massima 100 caratteri [VARCHAR2(100)], NECESSARIO, verrà salvata la password criptata dalla registrazione, usato durante il login per verificare la correttezza delle credenziali di login.
+  * ID: Valore numerico intero [NUMBER], AUTO INCREMENTATO, contatore univoco dell'utente, usato nel database come chiave primaria
+
 
 # Collegamento PHP
 Il database viene gestito dal server, tramite il codice **PHP**, utilizzando il plugin OCI8, e un Wallet di autenticazione privato.
