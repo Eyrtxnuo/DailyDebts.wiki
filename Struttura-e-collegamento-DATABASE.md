@@ -17,6 +17,15 @@ La struttura del database come dichiarazione SQL: [DichiarazioneSQL.txt](https:/
   * SURNAME: Stringa con lunghezza massima 100 caratteri [VARCHAR2(100)], NECESSARIO, cognome conveniente alla visualizzazione del profilo
   * PSSW_HASH: Stringa con lunghezza massima 100 caratteri [VARCHAR2(100)], NECESSARIO, verrà salvata la password criptata dalla registrazione, usato durante il login per verificare la correttezza delle credenziali di login.
   * ID: Valore numerico intero [NUMBER], AUTO INCREMENTATO, contatore univoco dell'utente, usato nel database come chiave primaria
+* ### DEBTS
+  * DEBTOR: Stringa con lunghezza massima 100 caratteri [VARCHAR2(100)], NECESSARIO, usato come chiave esterna collegata a "Users", rappresenta l'user che ha il debito (deve soldi).
+  * CREDITOR: Stringa con lunghezza massima 100 caratteri [VARCHAR2(100)], NECESSARIO, usato come chiave esterna collegata a "Users", rappresenta l'user creditore del debito (ha prestato soldi).
+  * VALUE: Numero decimale con 2 cifre decimali e 15 cifre intere [NUMBER(15,2)], NECESSARIO, somma (in euro) del debito.
+  * DESCRIPTION: Stringa con lunghezza massima 1024 caratteri [VARCHAR2(1024)], Descrizione scritta dall'utente per ricordare il debito.
+  * ID: Valore numerico intero [NUMBER], AUTO INCREMENTATO, contatore univoco del debito, usato nel database come chiave primaria.
+  * CREATED_AT: Valore Timestamp(data e ora) [TIMESTAMP], AUTOMATICO, Timestamp della transazione, generato automaticamente dal database all'inserimento.
+  * GROUP_ID: Valore numerico intero [NUMBER], SE PRESENTE rappresenta il gruppo del debito, e il debito deve essere mostrato solo nel gruppo, SE NULLO il debito è considerato una transazione diretta tra utenti.
+
 
 
 # Collegamento PHP
