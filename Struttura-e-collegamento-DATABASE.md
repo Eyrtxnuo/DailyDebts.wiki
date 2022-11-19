@@ -25,8 +25,18 @@ La struttura del database come dichiarazione SQL: [DichiarazioneSQL.txt](https:/
   * ID: Valore numerico intero [NUMBER], AUTO INCREMENTATO, contatore univoco del debito, usato nel database come chiave primaria.
   * CREATED_AT: Valore Timestamp(data e ora) [TIMESTAMP], AUTOMATICO, Timestamp della transazione, generato automaticamente dal database all'inserimento.
   * GROUP_ID: Valore numerico intero [NUMBER], SE PRESENTE rappresenta il gruppo del debito, e il debito deve essere mostrato solo nel gruppo, SE NULLO il debito è considerato una transazione diretta tra utenti.
-
-
+* ### GROUPS
+  * ID: Valore numerico intero [NUMBER], AUTO INCREMENTATO, id univoco del gruppo, usato nel database come chiave primaria.
+  * GROUPNAME: Stringa con lunghezza massima 100 caratteri [VARCHAR2(100)], NECESSARIO, usato come nome del gruppo per la visualizzazione.
+  * CODE: Stringa [VARCHAR2], AUTOMATICO, UNIVOCO, Codice univoco usato per l'invito e l'identificazione del gruppo da parte degli utenti.
+  * DESCRIPTION: Stringa con lunghezza massima 1024 caratteri [VARCHAR2(1024)], Descrizione scritta dall'utente per gli altri utenti.
+* ### GroupMembers ( CHIAVE PRIMARIA COMPOSTA DA USERNAME E GROUPID )
+  * USERNAME: Stringa con lunghezza massima 100 caratteri [VARCHAR2(100)], NECESSARIO, usato per identificare l'user che è nel gruppo.
+  * GROUPID: Valore numerico intero [NUMBER], NECESSARIO, specifica il gruppo a cui l'user fa parte.
+* ### FRIENDSHIPS( CHIAVE PRIMARIA COMPOSTA DA USERNAME E GROUPID )
+  * USER1: Stringa con lunghezza massima 100 caratteri [VARCHAR2(100)], NECESSARIO, usato per identificare il primo user, chi ha aggiunto l'altro.
+  * USER2: Stringa con lunghezza massima 100 caratteri [VARCHAR2(100)], NECESSARIO, usato per identificare il secondo user.
+  * CREATED_AT: Valore Timestamp(data e ora) [TIMESTAMP], AUTOMATICO, Timestamp dall'aggiunta amici, generato automaticamente dal database all'inserimento.
 
 # Collegamento PHP
 Il database viene gestito dal server, tramite il codice **PHP**, utilizzando il plugin OCI8, e un Wallet di autenticazione privato.
